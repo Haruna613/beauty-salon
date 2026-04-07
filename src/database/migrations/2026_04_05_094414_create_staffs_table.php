@@ -16,10 +16,13 @@ class CreateStaffsTable extends Migration
         Schema::create('staffs', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
             $table->string('role');
             $table->string('image_path')->nullable();
             $table->text('message')->nullable();
             $table->integer('nomination_fee')->default(0);
+            $table->rememberToken();
             $table->timestamps();
         });
     }

@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Staff extends Model
+class Staff extends Authenticatable
 {
     use HasFactory;
     protected $table = 'staffs';
-    protected $fillable = ['name', 'role', 'image_path', 'message', 'nomination_fee'];
+    protected $fillable = ['name','email', 'password', 'role', 'image_path', 'message', 'nomination_fee'];
 
 }

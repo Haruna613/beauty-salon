@@ -1,0 +1,299 @@
+
+
+/* =========================================
+   3. 顧客一覧タイトル
+   ========================================= */
+.customer-title {
+    margin: 0 auto 30px;
+    padding-left: 15px;
+    border-left: 8px solid #327782;
+    /* 予約画面と統一 */
+    font-size: 28px;
+    font-weight: bold;
+    color: #444;
+    width: 95%;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   4. 検索フォーム (2段横並び)
+   ========================================= */
+.search-form {
+    background-color: #d5e8ec;
+    width: 95%;
+    margin: 0 auto 30px;
+    padding: 25px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.search-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.mt-15 {
+    margin-top: 15px;
+}
+
+.search-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.search-item label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+}
+
+.search-item input,
+.search-item select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: #fff;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 8px;
+    /* 入力欄と高さを揃える */
+}
+
+.checkbox-label {
+    font-size: 14px;
+    color: #d15a5a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-group {
+    margin-left: auto;
+    /* 検索ボタンを右端へ */
+}
+
+.btn-search {
+    background-color: #327782;
+    color: white;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-search:hover {
+    background-color: #265d66;
+}
+
+/* =========================================
+   5. 顧客テーブル
+   ========================================= */
+/* ページネーションを右上に配置するためのコンテナ */
+.table-controls {
+    width: 95%;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: flex-end;
+    /* 右寄せ */
+}
+
+.pagination-simple {
+    display: flex;
+    gap: 5px;
+}
+
+.pagination-simple a,
+.pagination-simple span {
+    display: inline-block;
+    min-width: 35px;
+    /* 幅を揃える */
+    height: 35px;
+    line-height: 35px;
+    /* 上下中央 */
+    text-align: center;
+    border: 1px solid #327782;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #327782;
+    background: #fff;
+}
+
+/* 現在のページ */
+.pagination-simple .active {
+    background-color: #327782;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 無効なボタン（最初や最後） */
+.pagination-simple .disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.pagination-simple a:hover {
+    background-color: #d5e8ec;
+}
+
+.table-wrapper {
+    width: 95%;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.customer-table th,
+.customer-table td {
+    border-bottom: 1px solid #eee;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.customer-table th {
+    background-color: #d5e8ec;
+    color: #327782;
+    white-space: nowrap;
+}
+
+.name-kanji {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.name-kana {
+    font-size: 11px;
+    color: #888;
+}
+
+.sub-text {
+    font-size: 12px;
+    color: #777;
+}
+
+.memo-cell {
+    max-width: 200px;
+    word-break: break-all;
+    font-size: 12px;
+}
+
+/* =========================================
+   6. ページネーション
+   ========================================= */
+.pagination-wrapper {
+    margin-top: 30px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* =========================================
+   7. レスポンシブ対応 (iPad / スマホ)
+   ========================================= */
+
+/* タブレットサイズ (1024px以下) */
+@media screen and (max-width: 1024px) {
+        .main-card,
+        .customer-title,
+        .search-form,
+        .table-wrapper {
+            width: 98%;
+            /* 画面幅を有効活用 */
+        }
+
+        /* カタカナを一行で収める設定 */
+        .name-kana {
+            display: block;
+            white-space: nowrap;
+            /* 折り返し禁止 */
+            font-size: 10px;
+        }
+
+        /* 住所を郵便番号の次の行に強制する */
+        .block {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .address-text {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+    }
+
+    /* スマホサイズ (768px未満) */
+    @media screen and (max-width: 767px) {
+
+        /* 検索フォームを1列にする */
+        .search-group {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .search-item {
+            width: 100%;
+        }
+
+        .btn-group {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
+        .btn-search {
+            width: 100%;
+        }
+
+        /* テーブル：横スクロールを有効にし、最低限の幅を確保 */
+        .table-controls {
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .customer-table {
+            min-width: 800px;
+            /* 情報量が多いので、無理に縮めずスクロールさせる */
+        }
+
+        .customer-table th,
+        .customer-table td {
+            padding: 8px;
+            font-size: 13px;
+        }
+
+        /* 備考欄が長くなりすぎないように調整 */
+        .memo-cell {
+            max-width: 120px;
+        }
+    }
+
+    /* 超小型スマホ (480px未満) */
+    @media screen and (max-width: 479px) {
+        .customer-title {
+            font-size: 22px;
+        }
+
+        .main-card {
+            padding: 15px 10px;
+        }
+}
