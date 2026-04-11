@@ -26,15 +26,10 @@ class TopController extends Controller
 
         // 当日の予約取得（スタッフごとに eager load）
         $reservations = Reservation::with([
-            // 顧客に紐づく「過去の来店済み予約」だけを1件取得
-            'customer.reservations' => function($query) use ($date) {
-                $query->where('reservation_date', '<', $date->format('Y-m-d'))
-                    ->where('status_id', 2) // 「来店済み」のID
-                    ->orderBy('reservation_date', 'desc')
-                    ->limit(1); // 1件だけでOK
+            'customer.pastReservations' => function($query) use ($date) {
+                $query->where('reservation_date', '<', $date->format('Y-m-d'));
             },
-            // その「過去の予約」に紐づくメニューも取得
-            'customer.reservations.menus',
+            'customer.pastReservations.menus',
             'menus',
             'coupon',
             'staff',

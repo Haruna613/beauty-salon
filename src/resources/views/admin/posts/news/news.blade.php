@@ -1,4 +1,4 @@
-@extends('admin.layouts.layouts') {{-- 共通レイアウトがある前提 --}}
+@extends('admin.layouts.layouts')
 
 @push('css')
     <link rel="stylesheet" href="{{ asset('css/admin/posts/news/news.css') }}">
@@ -6,13 +6,35 @@
 
 @section('content')
 <div class="news-container">
-    {{-- タイトルとボタンは枠の外（上）に配置 --}}
     <div class="header-container">
         <h1 class="main-title news-title">ニュース一覧</h1>
         <a href="{{ route('admin.news.create') }}" class="btn-create">＋ 新規投稿</a>
     </div>
 
-    {{-- ここから薄い青色の背景枠 --}}
+    <div class="table-controls">
+        <div class="pagination-simple">
+            @if ($newsList->lastPage() > 1)
+                @if ($newsList->onFirstPage())
+                    <span class="disabled">&laquo;</span>
+                @else
+                    <a href="{{ $newsList->previousPageUrl() }}">&laquo;</a>
+                @endif
+
+                @for ($i = 1; $i <= $newsList->lastPage(); $i++)
+                    <a href="{{ $newsList->url($i) }}" class="{{ ($newsList->currentPage() == $i) ? 'active' : '' }}">
+                        {{ $i }}
+                    </a>
+                @endfor
+
+                @if ($newsList->hasMorePages())
+                    <a href="{{ $newsList->nextPageUrl() }}">&raquo;</a>
+                @else
+                    <span class="disabled">&raquo;</span>
+                @endif
+            @endif
+        </div>
+    </div>
+
     <div class="main-card news-list-card">
         <div class="news-grid">
             @foreach($newsList as $news)
@@ -35,10 +57,6 @@
                 </div>
             </a>
             @endforeach
-        </div>
-
-        <div class="pagination-wrapper">
-            {{ $newsList->links() }}
         </div>
     </div>
 </div>

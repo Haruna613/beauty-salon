@@ -1,70 +1,114 @@
+/* =========================================
+   1. レイアウト共通設定
+   ========================================= */
 .news-container {
     padding-top: 20px;
 }
 
-.header-container {
+/* ヘッダーとページネーションの横幅と中央寄せを統一 */
+.header-container,
+.pagination-simple {
     width: 95%;
-    /* ニュースカードの幅(95%)と一致させる */
-    margin: 0 auto 30px;
-    /* 中央配置にし、下側に余白を空ける */
-    display: flex;
-    justify-content: space-between;
-    /* タイトルを左、ボタンを右に */
-    align-items: center;
-    /* 上下中央を揃える */
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* タイトル：左線の開始位置を調整 */
+/* =========================================
+   2. ヘッダーエリア (タイトル & ボタン)
+   ========================================= */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
 .news-title {
     margin: 0 !important;
-    /* layouts.cssの余白をリセット */
     padding-left: 15px;
-    /* 左線と文字の間隔 */
     font-size: 28px;
     font-weight: bold;
     color: #444;
     border-left: 8px solid #327782;
-    /* 共通のアクセントカラー */
 }
 
-/* ＋新規投稿ボタンのデザイン：他の画面と統一 */
 .btn-create {
     background-color: #327782;
-    /* 共通の深緑色 */
     color: #ffffff;
     text-decoration: none;
     padding: 10px 25px;
     border-radius: 6px;
     font-weight: bold;
     font-size: 14px;
-    transition: background-color 0.2s, box-shadow 0.2s;
+    transition: 0.2s;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    /* スマホでボタンが改行されないように */
 }
 
 .btn-create:hover {
     background-color: #265d66;
-    /* ホバー時は少し暗く */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* ニュース一覧専用の青い背景カード */
+/* =========================================
+   3. ページネーション (上部)
+   ========================================= */
+.pagination-simple {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    /* 右端を新規投稿ボタンと揃える */
+    margin-bottom: 30px;
+}
+
+.pagination-simple a,
+.pagination-simple span {
+    display: inline-block;
+    min-width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border: 1px solid #327782;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #327782;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.pagination-simple .active {
+    background-color: #327782;
+    color: #fff;
+    font-weight: bold;
+}
+
+.pagination-simple .disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.pagination-simple a:hover {
+    background-color: #d5e8ec;
+}
+
+/* =========================================
+   4. ニュース一覧エリア (背景カード)
+   ========================================= */
 .news-list-card {
-    /* 左右がじわっと消えるグラデーション背景 */
     background: #d5e8ec;
     border-radius: 12px;
     border: none !important;
-    /* 枠線を消して背景を際立たせる */
     padding: 40px 0 !important;
-    /* 上下にゆとりを持たせる */
     width: 100% !important;
-    /* グラデーションを端まで効かせるため */
     box-shadow: none !important;
 }
 
-/* ニュース記事のグリッドを中央に寄せる */
 .news-grid {
-    width: 85%;
-    /* タイトルやボタンの幅に合わせる */
+    width: 90%;
+    /* カード内での余白 */
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
@@ -72,27 +116,29 @@
     gap: 30px;
 }
 
-/* カード自体の背景は白にして、青背景の上で浮かせる */
+/* ニュースカード本体 */
 .news-item-card {
     display: block;
     background: #ffffff;
     border: 1px solid #eee;
     text-decoration: none;
-    /* これで全ての下線が消えます */
     color: inherit;
-    /* 文字色を親から引き継ぐ（青くならないように） */
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: 0.2s;
+    border-radius: 8px;
+    /* カードも少し丸角に */
+    overflow: hidden;
 }
+
 .news-item-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* 画像エリアのサイズを固定する */
-.news-image {
+/* 画像エリア */
+.news-image,
+.no-image {
     width: 100%;
     height: 180px;
-    /* 高さを固定して大きくなりすぎないようにする */
     background-color: #f0f0f0;
     overflow: hidden;
 }
@@ -101,30 +147,19 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* 縦横比を維持したまま枠いっぱいに広げる */
 }
 
 .no-image {
-    height: 180px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #f0f0f0;
     color: #aaa;
     font-size: 14px;
 }
 
-/* テキストエリア */
+/* テキストコンテンツ */
 .news-content {
     padding: 15px;
-}
-
-.news-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: #888;
-    margin-bottom: 8px;
 }
 
 .news-item-title {
@@ -133,19 +168,16 @@
     color: #327782;
     margin: 0 0 8px 0;
     line-height: 1.4;
-    /* 2行で止める設定を維持 */
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    /* 追加：英語などの長い単語が枠を突き抜けないように */
     word-break: break-all;
 }
 
 .news-subtitle {
     font-size: 14px;
     color: #000;
-    /* アクセントカラー */
     margin-bottom: 8px;
     font-weight: bold;
 }
@@ -158,9 +190,7 @@
 
 .news-footer {
     display: flex;
-    /* flexに変更して横並びを制御 */
     justify-content: flex-end;
-    /* 右寄せ */
     align-items: center;
     margin-top: 15px;
     border-top: 1px solid #f0f0f0;
@@ -171,13 +201,59 @@
 .news-staff {
     font-size: 11px;
     color: #888;
-    /* 色を指定して視認性を確保 */
     margin-left: 10px;
-    /* 余白を左側のみに統一 */
 }
 
-/* ページネーションも中央に */
-.pagination-wrapper {
-    margin-top: 40px;
-    text-align: center;
+/* =========================================
+   5. レスポンシブ (スマホ対応)
+   ========================================= */
+@media screen and (max-width: 767px) {
+    .news-container{
+        width: 95%;
+        margin: 0 auto;
+    }
+
+    .header-container {
+        flex-direction: column;
+        /* 縦並びにする */
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .news-title {
+        font-size: 22px;
+        /* 少し小さく */
+    }
+
+    .btn-create {
+        width: 100%;
+        /* ボタンを横幅いっぱいに */
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .pagination-simple {
+        justify-content: center;
+        /* スマホでは中央寄せ */
+        margin-bottom: 20px;
+    }
+
+    .news-list-card {
+        padding: 20px 0 !important;
+        /* 上下余白を詰める */
+    }
+
+    .news-grid {
+        width: 95%;
+        /* スマホではギリギリまで広げる */
+        gap: 20px;
+        grid-template-columns: 1fr;
+        /* 1カラムにする */
+    }
+
+    .news-image,
+    .no-image {
+        height: 200px;
+        /* スマホでは画像を少し高くすると見やすい */
+    }
 }

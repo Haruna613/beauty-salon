@@ -67,9 +67,10 @@
                                     'start' => $reservation->start_time,
                                     'end' => $reservation->end_time,
                                     'duration' => $reservation->duration,
-                                    'last_date' => $reservation->customer->reservations->first()->reservation_date ?? 'なし',
-                                    'last_menu' => $reservation->customer->reservations->first()
-                                                ? $reservation->customer->reservations->first()->menus->pluck('name')->implode('、')
+                                    // 修正後
+                                    'last_date' => $reservation->customer->pastReservations->reservation_date ?? '前回来店なし',
+                                    'last_menu' => $reservation->customer->pastReservations
+                                                ? $reservation->customer->pastReservations->menus->pluck('name')->implode('、')
                                                 : 'なし',
                                     'status_name' => $reservation->status->name, // ②現在のステータス名を追加
                                     'status_id' => $reservation->status_id,

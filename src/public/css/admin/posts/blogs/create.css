@@ -1,0 +1,128 @@
+.header-link {
+    margin: 0 0 20px 0;
+}
+
+.post-form {
+    width: 95%;
+    max-width: 800px;
+    /* PCでの広がりすぎ防止 */
+    margin: 0 auto;
+    background-color: #d5e8ec;
+    padding: 20px;
+    border-radius: 8px;
+    /* 重要：パディングを含めて幅を計算する */
+    box-sizing: border-box;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #327782;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+input,
+textarea {
+    font-size: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.required {
+    background: #d15a5a;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+.post-form input[type="text"],
+.post-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.image-preview {
+    margin-top: 10px;
+    width: 100%;
+    height: 200px;
+    background: #f9f9f9;
+    border: 2px dashed #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+}
+
+.form-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-cancel {
+    background: #eee;
+    color: #666;
+    border: 1px solid #444;
+    padding: 10px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn-submit {
+    background: #327782;
+    color: #fff;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+@media screen and (max-width: 767px) {
+    .post-form {
+        width: 98%;
+        /* スマホでは画面いっぱいに広げる */
+        padding: 15px;
+        /* 内側の余白を少し詰める */
+        margin: 0 auto;
+        /* 左右中央配置を再徹底 */
+    }
+
+    input,
+    textarea {
+        font-size: 12px;
+    }
+
+    .header-link {
+        margin: 0 0 15px 10px;
+        /* 左の余白を少し削る */
+    }
+
+    .form-buttons {
+        flex-direction: column;
+        /* ボタンを縦並びにして押しやすく */
+        gap: 10px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        text-align: center;
+    }
+}

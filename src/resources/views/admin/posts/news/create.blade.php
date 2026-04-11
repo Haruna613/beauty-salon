@@ -1,8 +1,15 @@
 @extends('admin.layouts.layouts')
 
+@push('css')
+    <link rel="stylesheet" href="{{ asset('css/admin/posts/news/create.css') }}">
+@endpush
+
 @section('content')
 <div class="main-card">
     <h1 class="main-title news-title">ニュース新規投稿</h1>
+    <div class="header-link">
+        <a href="{{ route('admin.news.index') }}" class="btn-back">&lt; 一覧に戻る</a>
+    </div>
 
     <form action="{{ route('admin.news.store') }}" method="POST" enctype="multipart/form-data" class="post-form">
         @csrf
@@ -12,7 +19,7 @@
         </div>
 
         <div class="form-group">
-            <label>サブタイトル</label>
+            <label>サブタイトル<span class="required">必須</span></label>
             <input type="text" name="subtitle" value="{{ old('subtitle') }}">
         </div>
 
@@ -25,7 +32,7 @@
         </div>
 
         <div class="form-group">
-            <label>短い説明文（一覧に表示されます）</label>
+            <label>強調したい説明（割引額など）</label>
             <textarea name="content" rows="3">{{ old('content') }}</textarea>
         </div>
 
@@ -35,7 +42,7 @@
         </div>
 
         <div class="form-buttons">
-            <a href="{{ route('admin.news.index') }}" class="btn-back">キャンセル</a>
+            <a href="{{ route('admin.news.index') }}" class="btn-cancel">キャンセル</a>
             <button type="submit" class="btn-submit">投稿する</button>
         </div>
     </form>

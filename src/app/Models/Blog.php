@@ -23,4 +23,9 @@ class Blog extends Model
     {
         return $this->belongsTo(Menu::class);
     }
+
+    public function staff()
+    {
+        return $this->belongsTo(Staff::class);
+    }
 }

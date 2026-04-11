@@ -31,7 +31,7 @@
     text-decoration: none;
     color: #327782;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 18px;
 }
 
 .action-buttons {
@@ -46,7 +46,7 @@
     padding: 8px 25px;
     border-radius: 6px;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .btn-delete {
@@ -56,7 +56,7 @@
     border-radius: 6px;
     border: none;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 /* 3. 記事エリアの内側余白 */

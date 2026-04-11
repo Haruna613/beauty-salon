@@ -12,7 +12,7 @@ class NewsController extends Controller
     public function index()
     {
         // スタッフ情報を紐付けて、作成日の新しい順に取得
-        $newsList = News::with('staff')->latest()->paginate(10);
+        $newsList = News::with('staff')->latest()->paginate(2);
         return view('admin.posts.news.news', compact('newsList'));
     }
 
@@ -55,5 +55,31 @@ class NewsController extends Controller
     {
         $news = News::with('staff')->findOrFail($id);
         return view('admin.posts.news.show', compact('news'));
+    }
+
+    public function edit($id)
+    {
+        $news = News::with('staff')->findOrFail($id);
+        return view('admin.posts.news.edit', compact('news'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $news = News::findOrFail($id);
+
+        $news->title = $request->title;
+        $news->subtitle = $request->subtitle;
+        $news->content = $request->content;
+        $news->description = $request->description;
+
+        if ($request->hasFile('image')) {
+            $filename = time() . '.' . $request->image->extension();
+            $request->image->move(public_path('images/news'), $filename);
+            $news->image_path = 'images/news/' . $filename;
+        }
+
+        $news->save();
+
+        return redirect()->route('admin.news.index');
     }
 }

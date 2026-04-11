@@ -28,7 +28,7 @@
                     </a>
                     <ul id="post-menu" class="submenu">
                         <li><a href="{{ route('admin.news.index') }}">ニュース</a></li>
-                        <li><a href="#">ブログ</a></li>
+                        <li><a href="{{ route('admin.blog.index') }}">ブログ</a></li>
                         <li><a href="#">スタイル</a></li>
                     </ul>
                 </li>
