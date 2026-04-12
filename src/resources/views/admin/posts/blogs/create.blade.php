@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="main-card">
-    <h1 class="main-title news-title">ブログ新規投稿</h1>
+    <h1 class="main-title blog-title">ブログ新規投稿</h1>
     <div class="header-link">
         <a href="{{ route('admin.blog.index') }}" class="btn-back">&lt; 一覧に戻る</a>
     </div>
@@ -26,8 +26,8 @@
         </div>
 
         <div class="form-group">
-            <label>メイン画像</label>
-            <input type="file" name="image" id="image-input" accept="image/*">
+            <label>メイン画像<span class="required">必須</span></label>
+            <input type="file" name="image" id="image-input" accept="image/*" required>
             <div id="image-preview" class="image-preview">
                 <p>選択された画像がここに表示されます</p>
             </div>

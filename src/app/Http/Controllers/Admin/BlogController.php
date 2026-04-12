@@ -83,4 +83,17 @@ class BlogController extends Controller
 
         return redirect()->route('admin.blog.index');
     }
+
+    public function destroy($id)
+    {
+        $blog = Blog::findOrFail($id);
+
+        if ($blog->image_path && file_exists(public_path($blog->image_path))) {
+            unlink(public_path($blog->image_path));
+        }
+
+        $blog->delete();
+
+        return redirect()->route('admin.blog.index');
+    }
 }

@@ -16,16 +16,16 @@
         @method('PUT')
         <div class="form-group">
             <label>タイトル <span class="required">必須</span></label>
-            <input type="text" name="title" required value="{{ $news->title }}">
+            <textarea name="title" rows="3" required>{{ $news->title }}</textarea>
         </div>
 
         <div class="form-group">
             <label>サブタイトル<span class="required">必須</span></label>
-            <input type="text" name="subtitle" value="{{ $news->subtitle }}">
+            <textarea name="subtitle" rows="3" required>{{ $news->subtitle }}</textarea>
         </div>
 
         <div class="form-group">
-            <label>メイン画像</label>
+            <label>メイン画像<span class="required">必須</span></label>
             <div class="current-image" style="margin-bottom: 10px;">
                 @if($news->image_path)
                     <p>現在の画像：</p>

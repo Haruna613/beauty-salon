@@ -16,7 +16,7 @@ class HairStyleSeeder extends Seeder
     {
         $style = HairStyle::create([
             'staff_id' => 1,
-            'image_path' => 'images/styles/hair-style.jpg',
+            'image_path' => 'images/hair-style/hair-style.jpg',
             'description' => 'コテで巻いたような仕上がりの
                                 パーマスタイルです。',
         ]);

@@ -27,7 +27,7 @@
         </div>
 
         <div class="form-group">
-            <label>本文</label>
+            <label>本文<span class="required">必須</span></label>
             <textarea name="content" rows="10" required>{{ $blog->content }}</textarea>
         </div>
 

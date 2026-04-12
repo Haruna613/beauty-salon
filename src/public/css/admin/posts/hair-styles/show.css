@@ -1,0 +1,232 @@
+/* 1. カード全体の左右余白を広げる */
+.hair-style-detail-card {
+    background: linear-gradient(90deg,
+            transparent 0%,
+            #d5e8ec 15%,
+            #d5e8ec 85%,
+            transparent 100%) !important;
+    padding: 40px 10% !important;
+    border-radius: 12px;
+    /* 左右に10%の大きな余白を追加 */
+}
+
+/* 2. ボタンエリアと記事エリアの幅を揃える（80%くらいに絞る） */
+.header-group,
+.hair-style-content-wrapper {
+    width: 85%;
+    /* 90%から85%に下げてさらに真ん中寄せ */
+    max-width: 900px;
+    /* 大きな画面でも広がりすぎないように制限 */
+    margin: 0 auto;
+}
+
+.header-group {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #327782;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* 各ボタンの装飾 */
+.btn-edit {
+    background: #327782;
+    color: #fff;
+    padding: 8px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn-delete {
+    background: #d15a5a;
+    color: #fff;
+    padding: 8px 25px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* 3. 記事エリアの内側余白 */
+.hair-style-content-wrapper {
+    background: #fff;
+    padding: 50px;
+    /* 内側の余白も少し広げてゆとりを持たせる */
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hair-style-tag {
+    width: 35%;
+    font-size: 24px;
+    color: #fff;
+    background: linear-gradient(90deg, #327782 0%, #bddbe0 90%, transparent 100%);
+    margin: 0 0 30px 0;
+    font-weight: bold;
+    padding-left: 30px;
+}
+
+/* 4. 画像サイズを抑える（ここが重要！） */
+.hair-style-main-image {
+    width: 100%;
+    max-width: 400px;
+    /* 画像の最大横幅を600pxに制限 */
+    margin: 0 auto 30px;
+    /* 中央に配置し、下に余白を作る */
+    display: block;
+}
+
+.hair-style-main-image img {
+    width: 100%;
+    height: auto;
+    /* 縦横比を維持 */
+    border-radius: 8px;
+    object-fit: contain;
+    /* 画像全体が収まるようにする */
+}
+
+.hair-style-body {
+    line-height: 1.8;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* フッター：右寄せ */
+.hair-style-footer {
+    text-align: right;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.hair-style-staff {
+    margin-left: 15px;
+    color: #888;
+    font-weight: bold;
+}
+
+/* =========================================
+   レスポンシブ対応 (1024px以下)
+   ========================================= */
+@media screen and (max-width: 1024px) {
+    .hair-style-detail-card {
+        /* グラデーションを維持しつつ、左右の色の範囲を少し広げて安定させる */
+        background: linear-gradient(90deg,
+                transparent 0%,
+                #d5e8ec 5%,
+                /* 15%から5%に下げて背景を広げる */
+                #d5e8ec 95%,
+                /* 85%から95%に上げて背景を広げる */
+                transparent 100%) !important;
+
+        /* 左右のpaddingを一旦リセットしてflexで中央に寄せる */
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* これで中身を強制的に中央寄せ */
+    }
+
+    .header-group,
+    .hair-style-content-wrapper {
+        width: 70% !important;
+        /* 90%から70%に下げて、横幅をスリムに */
+        min-width: 400px;
+        /* ただし、狭くなりすぎないように最小幅を指定 */
+        max-width: 800px;
+    }
+
+    .header-group {
+        margin: 0 auto;
+    }
+
+    .hair-style-content-wrapper {
+        margin: 30px auto 0 auto;
+    }
+}
+
+/* =========================================
+   スマホ対応 (768px以下)
+   ========================================= */
+@media screen and (max-width: 768px) {
+    .hair-style-detail-card {
+        /* スマホではグラデーションが細すぎると変なので、ほぼ全面を背景色にする */
+        background: linear-gradient(90deg,
+                transparent 0%,
+                #d5e8ec 5%,
+                /* 15%から5%に下げて背景を広げる */
+                #d5e8ec 95%,
+                /* 85%から95%に上げて背景を広げる */
+                transparent 100%) !important;
+    }
+
+    .header-group,
+    .hair-style-content-wrapper {
+        /* スマホでは画面が狭いので、幅を広げないと文字が読みづらくなります */
+        width: 80% !important;
+        min-width: 0;
+        /* 最小幅の制限を解除 */
+    }
+
+    .header-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .action-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .hair-style-content-wrapper {
+        padding: 30px 15px;
+        width: 80%;
+        /* 内側の余白を狭くして文字を見やすく */
+    }
+
+    /* ラベル系の幅をスマホ用に調整 */
+    .hair-style-tag {
+        width: 60%;
+        font-size: 16px;
+        padding-left: 10px;
+    }
+
+    .hair-style-main-image {
+        width: 100%;
+        max-width: 200px;
+        /* 画像の最大横幅を600pxに制限 */
+        margin: 0 auto 30px;
+        /* 中央に配置し、下に余白を作る */
+        display: block;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .action-buttons {
+        width: 90%;
+        margin: 0 auto;
+        justify-content: space-between;
+    }
+
+    .hair-style-body {
+        font-size: 14px;
+    }
+}

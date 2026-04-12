@@ -29,7 +29,7 @@
                     <ul id="post-menu" class="submenu">
                         <li><a href="{{ route('admin.news.index') }}">ニュース</a></li>
                         <li><a href="{{ route('admin.blog.index') }}">ブログ</a></li>
-                        <li><a href="#">スタイル</a></li>
+                        <li><a href="{{ route('admin.hair-style.index') }}">スタイル</a></li>
                     </ul>
                 </li>
                 <li class="has-child">

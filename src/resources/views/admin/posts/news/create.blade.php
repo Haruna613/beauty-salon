@@ -15,17 +15,17 @@
         @csrf
         <div class="form-group">
             <label>タイトル <span class="required">必須</span></label>
-            <input type="text" name="title" required value="{{ old('title') }}">
+            <textarea name="title" rows="3" required>{{ old('title') }}</textarea>
         </div>
 
         <div class="form-group">
             <label>サブタイトル<span class="required">必須</span></label>
-            <input type="text" name="subtitle" value="{{ old('subtitle') }}">
+            <textarea name="subtitle" rows="3" required>{{ old('subtitle') }}</textarea>
         </div>
 
         <div class="form-group">
-            <label>メイン画像</label>
-            <input type="file" name="image" id="image-input" accept="image/*">
+            <label>メイン画像<span class="required">必須</span></label>
+            <input type="file" name="image" id="image-input" accept="image/*" required>
             <div id="image-preview" class="image-preview">
                 <p>選択された画像がここに表示されます</p>
             </div>

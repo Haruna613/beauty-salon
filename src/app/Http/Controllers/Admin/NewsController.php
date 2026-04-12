@@ -82,4 +82,17 @@ class NewsController extends Controller
 
         return redirect()->route('admin.news.index');
     }
+
+    public function destroy($id)
+    {
+        $news = News::findOrFail($id);
+
+        if ($news->image_path && file_exists(public_path($news->image_path))) {
+            unlink(public_path($news->image_path));
+        }
+
+        $news->delete();
+
+        return redirect()->route('admin.news.index');
+    }
 }

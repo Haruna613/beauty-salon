@@ -1,0 +1,216 @@
+/* =========================================
+   1. レイアウト共通設定
+   ========================================= */
+.hair-style-container {
+    padding-top: 20px;
+}
+
+/* ヘッダーとページネーションの横幅と中央寄せを統一 */
+.header-container,
+.pagination-simple {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   2. ヘッダーエリア (タイトル & ボタン)
+   ========================================= */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.hair-style-title {
+    margin: 0 !important;
+    padding-left: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #444;
+    border-left: 8px solid #327782;
+}
+
+.btn-create {
+    background-color: #327782;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    /* スマホでボタンが改行されないように */
+}
+
+.btn-create:hover {
+    background-color: #265d66;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   3. ページネーション (上部)
+   ========================================= */
+.pagination-simple {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+    /* 右端を新規投稿ボタンと揃える */
+    margin-bottom: 30px;
+}
+
+.pagination-simple a,
+.pagination-simple span {
+    display: inline-block;
+    min-width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    border: 1px solid #327782;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #327782;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.pagination-simple .active {
+    background-color: #327782;
+    color: #fff;
+    font-weight: bold;
+}
+
+.pagination-simple .disabled {
+    border-color: #ccc;
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.pagination-simple a:hover {
+    background-color: #d5e8ec;
+}
+
+/* =========================================
+   4. ニュース一覧エリア (背景カード)
+   ========================================= */
+.hair-style-list-card {
+    background: #d5e8ec;
+    border-radius: 12px;
+    border: none !important;
+    padding: 40px 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+}
+
+.hair-style-grid {
+    width: 90%;
+    /* カード内での余白 */
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* ニュースカード本体 */
+.hair-style-item-card {
+    display: flex;
+    /* Flexboxを有効化 */
+    flex-direction: column;
+    /* 上から下へ並べる */
+    height: 100%;
+    /* カードの高さを揃える */
+    background: #ffffff;
+    border: 1px solid #eee;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hair-style-item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 画像エリア */
+.hair-style-image,
+.no-image {
+    width: 100%;
+    height: 300px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.hair-style-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* =========================================
+   5. レスポンシブ (スマホ対応)
+   ========================================= */
+@media screen and (max-width: 767px) {
+    .hair-style-container {
+        width: 95%;
+        margin: 0 auto;
+    }
+
+    .header-container {
+        flex-direction: column;
+        /* 縦並びにする */
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .hair-style-title {
+        font-size: 22px;
+        /* 少し小さく */
+    }
+
+    .btn-create {
+        width: 100%;
+        /* ボタンを横幅いっぱいに */
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .pagination-simple {
+        justify-content: center;
+        /* スマホでは中央寄せ */
+        margin-bottom: 20px;
+    }
+
+    .hair-style-list-card {
+        padding: 20px 0 !important;
+        /* 上下余白を詰める */
+    }
+
+    .hair-style-grid {
+        width: 95%;
+        /* スマホではギリギリまで広げる */
+        gap: 20px;
+        grid-template-columns: 1fr;
+        /* 1カラムにする */
+    }
+
+    .hair-style-image,
+    .no-image {
+        height: 200px;
+        /* スマホでは画像を少し高くすると見やすい */
+    }
+}

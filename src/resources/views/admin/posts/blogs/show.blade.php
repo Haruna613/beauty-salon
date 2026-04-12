@@ -13,7 +13,7 @@
         <div class="action-buttons">
             <a href="{{ route('admin.blog.edit', $blog->id) }}" class="btn-edit">編集する</a>
 
-            <form action="" method="POST" onsubmit="return confirm('本当に削除しますか？');" style="display:inline;">
+            <form action="{{ route('admin.blog.destroy', $blog->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');" style="display:inline;">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn-delete">削除</button>
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <article class="blog-content-wrapper">
+    <div class="blog-content-wrapper">
         <p class="blog-category">{{ $blog->category->name }}</p>
 
         @if($blog->image_path)
@@ -34,13 +34,17 @@
             {!! nl2br(e($blog->content)) !!}
         </div>
 
-        <p class="blog-coupon">{{ $blog->coupon->name }}</p>
-        <p class="blog-menu">{{ $blog->menu->name }}</p>
+        <div class="blog-item">
+            <p class="blog-item-title">使用クーポン</p>
+            <p class="blog-coupon">{{ $blog->coupon->name }}</p>
+            <p class="blog-item-title">ご利用メニュー</p>
+            <p class="blog-menu">{{ $blog->menu->name }}</p>
+        </div>
 
         <div class="blog-footer">
             <span class="blog-date">{{ $blog->created_at->format('Y.m.d') }}</span>
             <span class="blog-staff">担当: {{ $blog->staff->name }}</span>
         </div>
-    </article>
+    </div>
 </div>
 @endsection

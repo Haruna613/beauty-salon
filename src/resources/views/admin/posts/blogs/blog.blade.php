@@ -39,6 +39,7 @@
         <div class="blog-grid">
             @foreach($blogList as $blog)
             <a href="{{ route('admin.blog.show', $blog->id) }}" class="blog-item-card">
+                <p class="blog-category">{{ $blog->category->name }}</p>
                 <div class="blog-image">
                     @if($blog->image_path)
                         <img src="{{ asset($blog->image_path) }}" alt="">
@@ -48,7 +49,6 @@
                 </div>
                 <div class="blog-content">
                     <p class="blog-item-content">{{ $blog->content }}</p>
-                    <p class="blog-category">{{ $blog->category->name }}</p>
                     <p class="blog-coupon">{{ $blog->coupon->name ?? 'クーポンなし' }}</p>
                     <p class="blog-menu">{{ $blog->menu->name }}</p>
                     <div class="blog-footer">
