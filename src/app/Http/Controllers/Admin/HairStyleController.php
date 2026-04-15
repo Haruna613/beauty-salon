@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Admin\HairStyleRequest;
 use App\Models\HairStyle;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
@@ -23,7 +24,7 @@ class HairStyleController extends Controller
         return view('admin.posts.hair-styles.create', compact('tags'));
     }
 
-    public function store(Request $request)
+    public function store(HairStyleRequest $request)
     {
         $request->validate([
             'description' => 'required',
@@ -66,7 +67,7 @@ class HairStyleController extends Controller
         return view('admin.posts.hair-styles.edit', compact('hairStyle', 'tags'));
     }
 
-    public function update(Request $request, $id)
+    public function update(HairStyleRequest $request, $id)
     {
         $hairStyle = HairStyle::findOrFail($id);
         $hairStyle->description = $request->description;

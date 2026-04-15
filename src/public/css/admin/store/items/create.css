@@ -1,0 +1,184 @@
+/* =========================================
+   1. レイアウト共通 (他画面と統一)
+   ========================================= */
+.main-card {
+    background: #d5e8ec;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.item-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    border-left: 6px solid #327782;
+    padding-left: 15px;
+}
+
+.header-link {
+    margin-bottom: 30px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #327782;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* =========================================
+   2. フォーム要素
+   ========================================= */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.required {
+    background: #d15a5a;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* 入力フィールド共通 */
+input[name="name"],
+input[name="price"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.price-input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* 入力欄と「円」の間の隙間 */
+}
+
+/* 金額入力欄の幅を適度に制限 */
+.price-input-container input[name="price"] {
+    width: 200px;
+}
+
+/* 「円」の文字のデザイン */
+.unit {
+    font-weight: bold;
+    color: #444;
+    font-size: 16px;
+}
+
+/* =========================================
+   3. 画像アップロード & プレビュー (強調)
+   ========================================= */
+input[type="file"] {
+    border: none;
+    padding: 10px 0;
+    margin-bottom: 10px;
+}
+
+.image-preview {
+    width: 100%;
+    min-height: 200px;
+    /* 商品画像なので少し高さを確保 */
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+    color: #999;
+    overflow: hidden;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    /* 商品全体が見えるように */
+    display: block;
+}
+
+/* =========================================
+   4. ボタンエリア
+   ========================================= */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 3px solid #eee;
+}
+
+.btn-cancel {
+    text-decoration: none;
+    background: #aaa;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-submit {
+    background: #327782;
+    color: #fff;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background: #265d66;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. スマホ対応
+   ========================================= */
+@media (max-width: 600px) {
+    .main-card {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .price-input-container input[name="price"] {
+        width: 80%; /* スマホでは少し広めに */
+    }
+}

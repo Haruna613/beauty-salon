@@ -23,6 +23,7 @@ class CreateStaffsTable extends Migration
             $table->text('message')->nullable();
             $table->integer('nomination_fee')->default(0);
             $table->rememberToken();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

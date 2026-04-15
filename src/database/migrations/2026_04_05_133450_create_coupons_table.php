@@ -20,6 +20,7 @@ class CreateCouponsTable extends Migration
         $table->string('scope_type')->default('all');
         $table->string('target_type')->default('all');
         $table->foreignId('menu_id')->nullable()->constrained()->onDelete('set null');
+        $table->softDeletes();
         $table->timestamps();
     });
 }

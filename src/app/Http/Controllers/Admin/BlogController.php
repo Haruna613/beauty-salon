@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Admin\BlogRequest;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Coupon;
@@ -28,7 +29,7 @@ class BlogController extends Controller
         return view('admin.posts.blogs.create', compact('categories', 'coupons', 'menus'));
     }
 
-    public function store(Request $request)
+    public function store(BlogRequest $request)
     {
         $blog = new Blog();
         $blog->content = $request->content;
@@ -65,7 +66,7 @@ class BlogController extends Controller
         return view('admin.posts.blogs.edit', compact('blog', 'categories', 'coupons', 'menus'));
     }
 
-    public function update(Request $request, $id)
+    public function update(BlogRequest $request, $id)
     {
         $blog = Blog::findOrFail($id);
         $blog->category_id = $request->category_id;

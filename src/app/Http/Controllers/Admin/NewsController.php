@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Requests\Admin\NewsRequest;
 use App\Models\News;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,15 +23,8 @@ class NewsController extends Controller
         return view('admin.posts.news.create');
     }
 
-    public function store(Request $request)
+    public function store(NewsRequest $request)
     {
-        // バリデーション
-        $request->validate([
-            'title' => 'required|max:255',
-            'description' => 'required',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        ]);
-
         $news = new News();
         $news->title = $request->title;
         $news->subtitle = $request->subtitle;
@@ -63,7 +57,7 @@ class NewsController extends Controller
         return view('admin.posts.news.edit', compact('news'));
     }
 
-    public function update(Request $request, $id)
+    public function update(NewsRequest $request, $id)
     {
         $news = News::findOrFail($id);
 

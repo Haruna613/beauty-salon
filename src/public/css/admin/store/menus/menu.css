@@ -1,0 +1,160 @@
+/* =========================================
+   1. レイアウト共通
+   ========================================= */
+.menu-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.menu-title {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    border-left: 6px solid #327782;
+}
+
+.btn-create {
+    background-color: #327782;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-create:hover {
+    background-color: #265d66;
+}
+
+/* =========================================
+   2. テーブルデザイン (クーポン画面と統一)
+   ========================================= */
+.table-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 1000px;
+    /* スマホで潰れないよう最低幅を確保 */
+    border-collapse: collapse;
+    table-layout: fixed;
+    /* 列の幅を固定してズレを防止 */
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #d5e8ec;
+    color: #666;
+    font-weight: bold;
+}
+
+/* 各列の幅調整 */
+th:nth-child(1) {
+    width: 15%;
+}
+
+/* 名前 */
+th:nth-child(2) {
+    width: 10%;
+}
+
+/* 金額 */
+th:nth-child(3) {
+    width: 10%;
+}
+
+/* 時間 */
+th:nth-child(4) {
+    width: 35%;
+}
+
+/* 説明（長くなるので広め） */
+th:nth-child(5) {
+    width: 10%;
+}
+
+/* タイプ */
+th:nth-child(6) {
+    width: 20%;
+}
+
+/* 操作 */
+
+/* 説明文が長すぎる場合の対策（改行を許可） */
+td:nth-child(4) {
+    white-space: normal;
+    word-break: break-all;
+    line-height: 1.4;
+}
+
+/* =========================================
+   3. 操作ボタンの横並び調整
+   ========================================= */
+.action-cell {
+    white-space: nowrap;
+    text-align: center;
+}
+
+.btn-edit,
+.action-cell form {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+.btn-edit {
+    color: #327782;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #327782;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.btn-edit:hover {
+    background-color: #327782;
+    color: #fff;
+}
+
+.btn-delete {
+    background: none;
+    border: 1px solid #d15a5a;
+    color: #d15a5a;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #d15a5a;
+    color: #fff;
+}

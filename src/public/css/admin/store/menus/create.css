@@ -1,0 +1,152 @@
+/* =========================================
+   1. レイアウト共通 (クーポン作成と統一)
+   ========================================= */
+.main-card {
+    background: #d5e8ec;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.menu-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    border-left: 6px solid #327782;
+    padding-left: 15px;
+}
+
+.header-link {
+    margin-bottom: 30px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #327782;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* =========================================
+   2. フォーム要素
+   ========================================= */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.required {
+    background: #d15a5a;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* 入力フィールド共通 */
+textarea,
+select,
+input[type="number"],
+input[type="price"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* 金額と所要時間の横並び調整 */
+.form-group input[name="price"],
+.form-group input[name="duration"] {
+    width: 150px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.form-group p {
+    display: inline-block;
+    font-weight: bold;
+    color: #444;
+}
+
+/* =========================================
+   3. ボタンエリア
+   ========================================= */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 3px solid #eee;
+}
+
+.btn-cancel {
+    text-decoration: none;
+    background: #aaa;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-submit {
+    background: #327782;
+    color: #fff;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background: #265d66;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   4. スマホ対応 (突き抜け防止)
+   ========================================= */
+@media (max-width: 600px) {
+    .main-card {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    .form-group input[name="price"],
+    .form-group input[name="duration"] {
+        width: 80%;
+        /* スマホでは少し広めに */
+    }
+}

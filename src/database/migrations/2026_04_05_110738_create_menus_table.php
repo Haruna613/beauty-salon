@@ -20,6 +20,7 @@ class CreateMenusTable extends Migration
         $table->integer('duration');
         $table->text('description')->nullable();
         $table->boolean('is_set')->default(false);
+        $table->softDeletes();
         $table->timestamps();
     });
 }

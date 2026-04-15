@@ -37,11 +37,11 @@
                         <span>店舗設定 </span><span class="arrow-icon">▼</span>
                     </a>
                     <ul id="shop-menu" class="submenu">
-                        <li><a href="#">メニュー</a></li>
-                        <li><a href="#">クーポン</a></li>
-                        <li><a href="#">スタッフ</a></li>
-                        <li><a href="#">商品</a></li>
-                        <li><a href="#">店舗情報</a></li>
+                        <li><a href="{{ route('admin.menu.index') }}">メニュー</a></li>
+                        <li><a href="{{ route('admin.coupon.index') }}">クーポン</a></li>
+                        <li><a href="{{ route('admin.staff.index') }}">スタッフ</a></li>
+                        <li><a href="{{ route('admin.item.index') }}">商品</a></li>
+                        <li><a href="{{ route('admin.shop-detail.index') }}">店舗情報</a></li>
                     </ul>
                 </li>
             </ul>

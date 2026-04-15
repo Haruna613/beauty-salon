@@ -1,0 +1,110 @@
+/* =========================================
+   1. ベーススタイル
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: #f4f7f8;
+    /* 落ち着いた薄いグレー */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* 画面の真ん中に配置 */
+}
+
+/* =========================================
+   2. ログインカード
+   ========================================= */
+.login-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    /* カードの最大幅 */
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   3. フォーム要素
+   ========================================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #327782;
+    box-shadow: 0 0 0 3px rgba(50, 119, 130, 0.1);
+}
+
+/* =========================================
+   4. ログインボタン
+   ========================================= */
+button {
+    background-color: #327782;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #265d66;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   5. エラーメッセージ（後で追加する場合用）
+   ========================================= */
+/* エラーメッセージ全体の枠 */
+.error-messages {
+    background-color: #fff5f5;
+    /* 薄い赤背景 */
+    border: 1px solid #feb2b2;
+    /* 赤い境界線 */
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* メッセージのテキスト */
+.error-text {
+    color: #c53030;
+    /* 濃い赤色 */
+    font-size: 14px;
+    margin: 0;
+    text-align: center;
+}

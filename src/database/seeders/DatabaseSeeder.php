@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             TagSeeder::class,
             HairStyleSeeder::class,
             BlogSeeder::class,
+            ShopDetailSeeder::class,
         ]);
     }
 }

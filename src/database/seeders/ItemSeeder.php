@@ -19,25 +19,25 @@ class ItemSeeder extends Seeder
                 'name' => 'オーガニックシャンプー',
                 'price' => 3000,
                 'description' => '髪と頭皮に優しい天然由来成分100%のシャンプーです。',
-                'image_path' => 'images/items/shampoo.jpg',
+                'image_path' => 'images/item/shampoo.jpg',
             ],
             [
                 'name' => 'モイストコンディショナー',
                 'price' => 3000,
                 'description' => 'パサつきを抑え、しっとりとした質感に仕上げます。',
-                'image_path' => 'images/items/conditioner.jpg',
+                'image_path' => 'images/item/conditioner.jpg',
             ],
             [
                 'name' => 'リペアトリートメント',
                 'price' => 3500,
                 'description' => 'ダメージヘアを集中的に補修する高機能トリートメントです。',
-                'image_path' => 'images/items/treatment.jpg',
+                'image_path' => 'images/item/treatment.jpg',
             ],
             [
                 'name' => 'シルキーヘアミルク',
                 'price' => 2000,
                 'description' => 'お風呂上がりの濡れた髪に。指通りの良いサラサラな髪へ。',
-                'image_path' => 'images/items/hairmilk.jpg',
+                'image_path' => 'images/item/hairmilk.jpg',
             ],
         ];
 

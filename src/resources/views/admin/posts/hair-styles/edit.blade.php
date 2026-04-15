@@ -28,6 +28,9 @@
                     </label>
                 @endforeach
             </div>
+            @error('tag')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
@@ -46,11 +49,17 @@
             <div id="image-preview" class="image-preview" style="margin-top: 10px;">
                 <p>新しい画像を選択するとここにプレビューが表示されます</p>
             </div>
+            @error('image')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>本文 <span class="required">必須</span></label>
-            <textarea name="description" rows="10" required>{{ $hairStyle->description }}</textarea>
+            <textarea name="description" rows="10">{{ old('description', $hairStyle->description) }}</textarea>
+            @error('description')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-buttons">

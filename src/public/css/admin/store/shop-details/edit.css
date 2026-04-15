@@ -1,0 +1,160 @@
+/* =========================================
+   1. レイアウト共通（他の作成画面と統一）
+   ========================================= */
+.main-card {
+    background: #d5e8ec;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.shop-detail-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    border-left: 6px solid #327782;
+    padding-left: 15px;
+}
+
+.header-link {
+    margin-bottom: 30px;
+}
+
+.btn-back {
+    text-decoration: none;
+    color: #327782;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* =========================================
+   2. フォーム要素
+   ========================================= */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.required {
+    background: #d15a5a;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* 入力フィールド共通設定 */
+input[type="text"],
+input[type="name"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #fafafa;
+    /* 編集画面らしく少し色をつける */
+    transition: 0.2s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #327782;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(50, 119, 130, 0.1);
+}
+
+/* テキストエリアの高さ調整 */
+textarea[name="address"] {
+    height: 80px;
+}
+
+textarea[name="access"] {
+    height: 120px;
+}
+
+/* スタッフ数・座席数の幅を制限 */
+input[name="staff_count"],
+input[name="seat_count"],
+input[name="postal_code"] {
+    width: 200px;
+}
+
+/* =========================================
+   3. ボタンエリア
+   ========================================= */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 3px solid #eee;
+}
+
+.btn-cancel {
+    text-decoration: none;
+    background: #aaa;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.btn-submit {
+    background: #327782;
+    color: #fff;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background: #265d66;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   4. スマホ対応
+   ========================================= */
+@media (max-width: 600px) {
+    .main-card {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    input[name="staff_count"],
+    input[name="seat_count"],
+    input[name="postal_code"] {
+        width: 100%;
+        /* スマホでは全幅に */
+    }
+}

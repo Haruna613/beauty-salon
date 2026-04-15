@@ -18,25 +18,34 @@
             <div class="tag-checkbox-group">
                 @foreach($tags as $tag)
                     <label>
-                        <input type="checkbox" name="tags[]" value="{{ $tag->id }}" required
+                        <input type="checkbox" name="tags[]" value="{{ $tag->id }}"
                             {{ (is_array(old('tags')) && in_array($tag->id, old('tags'))) ? 'checked' : '' }}>
                         {{ $tag->name }}
                     </label>
                 @endforeach
             </div>
+            @error('tag')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
-            <label>メイン画像<span class="required">必須</span></label>
-            <input type="file" name="image" id="image-input" accept="image/*" required>
+            <label>メイン画像</label>
+            <input type="file" name="image" id="image-input" accept="image/*">
             <div id="image-preview" class="image-preview">
                 <p>選択された画像がここに表示されます</p>
             </div>
+            @error('image')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>本文 <span class="required">必須</span></label>
-            <textarea name="description" rows="10" required>{{ old('description') }}</textarea>
+            <textarea name="description" rows="10">{{ old('description') }}</textarea>
+            @error('description')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-buttons">

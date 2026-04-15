@@ -15,30 +15,45 @@
         @csrf
         <div class="form-group">
             <label>タイトル <span class="required">必須</span></label>
-            <textarea name="title" rows="3" required>{{ old('title') }}</textarea>
+            <textarea name="title" rows="3">{{ old('title') }}</textarea>
+            @error('title')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>サブタイトル<span class="required">必須</span></label>
-            <textarea name="subtitle" rows="3" required>{{ old('subtitle') }}</textarea>
+            <textarea name="subtitle" rows="3">{{ old('subtitle') }}</textarea>
+            @error('subtitle')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>メイン画像<span class="required">必須</span></label>
-            <input type="file" name="image" id="image-input" accept="image/*" required>
+            <input type="file" name="image" id="image-input" accept="image/*">
             <div id="image-preview" class="image-preview">
                 <p>選択された画像がここに表示されます</p>
             </div>
+            @error('image')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>強調したい説明（割引額など）</label>
             <textarea name="content" rows="3">{{ old('content') }}</textarea>
+            @error('content')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
             <label>本文<span class="required">必須</span></label>
-            <textarea name="description" rows="10" required>{{ old('description') }}</textarea>
+            <textarea name="description" rows="10">{{ old('description') }}</textarea>
+            @error('description')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-buttons">
@@ -51,13 +66,13 @@
 @push('scripts')
 <script>
     // 画像プレビュー機能
-    document.getElementById('image-input').addEventListener('change', function(e) {
+    document.getElementById('image-input').addEventListener('change', function(changeEvent) {
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function(loadEvent) {
             const preview = document.getElementById('image-preview');
-            preview.innerHTML = `<img src="${e.target.result}" style="max-width:100%; height:200px; object-fit:cover; border-radius:8px;">`;
+            preview.innerHTML = `<img src="${loadEvent.target.result}" style="max-width:100%; height:200px; object-fit:cover; border-radius:8px;">`;
         }
-        reader.readAsDataURL(e.target.files[0]);
+        reader.readAsDataURL(changeEvent.target.files[0]);
     });
 </script>
 @endpush

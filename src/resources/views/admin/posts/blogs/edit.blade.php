@@ -16,7 +16,7 @@
         @method('PUT')
         <div class="form-group">
             <label>カテゴリー<span class="required">必須</span></label>
-            <select name="category_id" required>
+            <select name="category_id">
                 <option value="">選択してください</option>
                 @foreach($categories as $category)
                     <option value="{{ $category->id }}" {{ old('category_id', $blog->category_id) == $category->id ? 'selected' : '' }}>
@@ -24,11 +24,9 @@
                     </option>
                 @endforeach
             </select>
-        </div>
-
-        <div class="form-group">
-            <label>本文<span class="required">必須</span></label>
-            <textarea name="content" rows="10" required>{{ $blog->content }}</textarea>
+            @error('category_id')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
@@ -47,6 +45,17 @@
             <div id="image-preview" class="image-preview" style="margin-top: 10px;">
                 <p>新しい画像を選択するとここにプレビューが表示されます</p>
             </div>
+            @error('image')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label>本文<span class="required">必須</span></label>
+            <textarea name="content" rows="10">{{ old('content', $blog->content) }}</textarea>
+            @error('content')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
@@ -59,11 +68,14 @@
                     </option>
                 @endforeach
             </select>
+            @error('coupon_id')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-group">
-            <label>メニュー<span class="required">必須</span></label>
-            <select name="menu_id" required>
+            <label>メニュー</label>
+            <select name="menu_id">
                 <option value="">選択してください</option>
                 @foreach($menus as $menu)
                     <option value="{{ $menu->id }}" {{ old('menu_id', $blog->menu_id) == $menu->id ? 'selected' : '' }}>
@@ -71,6 +83,9 @@
                     </option>
                 @endforeach
             </select>
+            @error('menu_id')
+                <span class="error-text" style="color: red; font-size: 12px;">{{ $message }}</span>
+            @enderror
         </div>
 
         <div class="form-buttons">

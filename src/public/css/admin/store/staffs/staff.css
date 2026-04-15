@@ -1,0 +1,185 @@
+/* =========================================
+   1. レイアウト共通
+   ========================================= */
+.staff-container {
+    padding: 20px;
+    max-width: 1300px;
+    /* スタッフ一覧は項目が多いので少し広めに */
+    margin: 0 auto;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.staff-title {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    border-left: 6px solid #327782;
+}
+
+.btn-create {
+    background-color: #327782;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-create:hover {
+    background-color: #265d66;
+}
+
+/* =========================================
+   2. テーブルデザイン (中央揃え設定)
+   ========================================= */
+.table-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+    /* ★ 文字を左右中央に */
+    vertical-align: middle;
+    /* ★ 中身を上下中央に */
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #d5e8ec;
+    color: #666;
+    font-weight: bold;
+}
+
+/* 各列の幅調整 */
+th:nth-child(1) {
+    width: 12%;
+}
+
+/* 名前 */
+th:nth-child(2) {
+    width: 18%;
+}
+
+/* メール */
+th:nth-child(3) {
+    width: 10%;
+}
+
+/* 役職 */
+th:nth-child(4) {
+    width: 12%;
+}
+
+/* 画像 */
+th:nth-child(5) {
+    width: 20%;
+}
+
+/* メッセージ */
+th:nth-child(6) {
+    width: 10%;
+}
+
+/* 指名料 */
+th:nth-child(7) {
+    width: 18%;
+}
+
+/* 操作 */
+
+/* スタッフ画像の設定 */
+.staff-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    /* 丸く切り抜く */
+    display: block;
+    margin: 0 auto;
+    /* 画像自体の左右中央寄せ */
+    border: 1px solid #eee;
+}
+
+.no-image {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* メッセージの改行設定 */
+.staff-message {
+    white-space: normal;
+    word-break: break-all;
+    line-height: 1.4;
+    text-align: left;
+    /* 長文メッセージだけは左寄せの方が見やすいです */
+}
+
+/* =========================================
+   3. 操作ボタン
+   ========================================= */
+.action-cell {
+    white-space: nowrap;
+}
+
+.btn-edit,
+.action-cell form {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 4px;
+}
+
+.btn-edit {
+    color: #327782;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #327782;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.btn-edit:hover {
+    background-color: #327782;
+    color: #fff;
+}
+
+.btn-delete {
+    background: none;
+    border: 1px solid #d15a5a;
+    color: #d15a5a;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.btn-delete:hover {
+    background-color: #d15a5a;
+    color: #fff;
+}
